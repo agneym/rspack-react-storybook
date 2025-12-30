@@ -7,18 +7,28 @@
     "dev": "cross-env NODE_ENV=development rspack dev",
     "build": "rspack build",
     "build:doctor": "cross-env RSDOCTOR=true rspack build",
-    "type:check": "tsgo"
+    "type:check": "tsgo",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build"
   },
   "devDependencies": {
+    "@rsbuild/core": "^1.6.15",
+    "@rsbuild/plugin-react": "^1.4.2",
     "@rsdoctor/rspack-plugin": "^1.4.0",
     "@rspack/cli": "^1.6.8",
     "@rspack/core": "^1.6.8",
     "@rspack/plugin-react-refresh": "^1.5.3",
+    "@storybook/addon-docs": "^10.1.11",
+    "@storybook/addon-onboarding": "^10.1.11",
+    "@storybook/react": "^10.1.11",
     "@types/bun": "latest",
     "@types/react": "^19.2.7",
     "@types/react-dom": "^19.2.3",
     "@typescript/native-preview": "^7.0.0-dev.20251230.1",
-    "react-refresh": "^0.18.0"
+    "react-refresh": "^0.18.0",
+    "storybook": "^10.1.11",
+    "storybook-react-rsbuild": "^3.2.0",
+    "@storybook/addon-a11y": "10.1.11"
   },
   "dependencies": {
     "cross-env": "^10.1.0",
