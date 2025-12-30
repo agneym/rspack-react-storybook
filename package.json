@@ -7,13 +7,14 @@
     "dev": "cross-env NODE_ENV=development rspack dev",
     "build": "rspack build",
     "build:doctor": "cross-env RSDOCTOR=true rspack build",
-    "format:ox": "oxfmt --no-error-on-unmatched-pattern .",
+    "format": "oxfmt --no-error-on-unmatched-pattern .",
     "type:check": "tsgo",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build"
   },
   "dependencies": {
     "cross-env": "^10.1.0",
+    "lefthook": "^2.0.13",
     "react": "^19.2.3",
     "react-dom": "^19.2.3"
   },
