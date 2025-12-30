@@ -21,9 +21,7 @@
     // Some stricter flags (disabled by default)
     "noUnusedLocals": true,
     "noUnusedParameters": true,
-    "noPropertyAccessFromIndexSignature": true,
-
+    "noPropertyAccessFromIndexSignature": true
   },
   "include": ["*.config.ts", "*.config.js"]
 }
-

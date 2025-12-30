@@ -1,8 +1,8 @@
 import path from "node:path";
 import { Configuration } from "@rspack/core";
-import { rspack } from '@rspack/core';
-import { RsdoctorRspackPlugin } from '@rsdoctor/rspack-plugin';
-import ReactRefreshPlugin from '@rspack/plugin-react-refresh';
+import { rspack } from "@rspack/core";
+import { RsdoctorRspackPlugin } from "@rsdoctor/rspack-plugin";
+import ReactRefreshPlugin from "@rspack/plugin-react-refresh";
 
 const __dirname = path.dirname(new URL(import.meta.url).pathname);
 
@@ -24,16 +24,16 @@ export default (): Configuration => ({
       {
         test: /\.jsx?$/,
         use: {
-          loader: 'builtin:swc-loader',
+          loader: "builtin:swc-loader",
           options: {
             jsc: {
               parser: {
-                syntax: 'ecmascript',
+                syntax: "ecmascript",
                 jsx: true,
               },
               transform: {
                 react: {
-                  runtime: 'automatic',
+                  runtime: "automatic",
                   development: isDev,
                   refresh: isDev,
                   useBuiltins: false,
@@ -42,21 +42,21 @@ export default (): Configuration => ({
             },
           },
         },
-        type: 'javascript/auto',
+        type: "javascript/auto",
       },
       {
         test: /\.tsx?$/,
         use: {
-          loader: 'builtin:swc-loader',
+          loader: "builtin:swc-loader",
           options: {
             jsc: {
               parser: {
-                syntax: 'typescript',
+                syntax: "typescript",
                 tsx: true,
               },
               transform: {
                 react: {
-                  runtime: 'automatic',
+                  runtime: "automatic",
                   development: isDev,
                   refresh: isDev,
                   useBuiltins: false,
@@ -65,17 +65,15 @@ export default (): Configuration => ({
             },
           },
         },
-        type: 'javascript/auto',
+        type: "javascript/auto",
       },
-    ]
+    ],
   },
 
   plugins: [
     new rspack.HtmlRspackPlugin(),
     isDev && new ReactRefreshPlugin(),
     isDev && new rspack.HotModuleReplacementPlugin(),
-    process.env['RSDOCTOR'] &&
-      new RsdoctorRspackPlugin({
-      }),
+    process.env["RSDOCTOR"] && new RsdoctorRspackPlugin({}),
   ],
 });
