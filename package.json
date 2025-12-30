@@ -7,6 +7,7 @@
     "dev": "cross-env NODE_ENV=development rspack dev",
     "build": "rspack build",
     "build:doctor": "cross-env RSDOCTOR=true rspack build",
+    "lint": "oxlint --type-aware",
     "format": "oxfmt --no-error-on-unmatched-pattern .",
     "type:check": "tsgo",
     "storybook": "storybook dev -p 6006",
@@ -34,6 +35,8 @@
     "@types/react-dom": "^19.2.3",
     "@typescript/native-preview": "^7.0.0-dev.20251230.1",
     "oxfmt": "^0.21.0",
+    "oxlint": "^1.36.0",
+    "oxlint-tsgolint": "^0.10.0",
     "react-refresh": "^0.18.0",
     "storybook": "^10.1.11",
     "storybook-react-rsbuild": "^3.2.0"

@@ -2,6 +2,8 @@ pre-commit:
   parallel: true
   jobs:
     - run: bun format {staged_files}
-      glob: "*.{js,ts,jsx,tsx}"
+      glob: "**/*"
     - run: bun type:check {staged_files}
+      glob: "*.{js,ts,jsx,tsx}"
+    - run: bun lint {staged_files}
       glob: "*.{js,ts,jsx,tsx}"
