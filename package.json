@@ -4,12 +4,23 @@
   "type": "module",
   "private": true,
   "scripts": {
+    "dev": "cross-env NODE_ENV=development rspack dev",
+    "build": "rspack build",
+    "build:doctor": "cross-env RSDOCTOR=true rspack build",
     "type:check": "tsgo"
   },
   "devDependencies": {
+    "@rsdoctor/rspack-plugin": "^1.4.0",
     "@rspack/cli": "^1.6.8",
     "@rspack/core": "^1.6.8",
+    "@rspack/plugin-react-refresh": "^1.5.3",
     "@types/bun": "latest",
-    "@typescript/native-preview": "^7.0.0-dev.20251230.1"
+    "@typescript/native-preview": "^7.0.0-dev.20251230.1",
+    "react-refresh": "^0.18.0"
+  },
+  "dependencies": {
+    "cross-env": "^10.1.0",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3"
   }
 }
