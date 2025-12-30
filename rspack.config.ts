@@ -31,6 +31,13 @@ export default (): Configuration => ({
                 syntax: 'ecmascript',
                 jsx: true,
               },
+              transform: {
+                react: {
+                  runtime: 'automatic',
+                  development: isDev,
+                  refresh: isDev,
+                },
+              },
             },
           },
         },
@@ -46,6 +53,13 @@ export default (): Configuration => ({
                 syntax: 'typescript',
                 tsx: true,
               },
+              transform: {
+                react: {
+                  runtime: 'automatic',
+                  development: isDev,
+                  refresh: isDev,
+                },
+              },
             },
           },
         },
@@ -55,6 +69,7 @@ export default (): Configuration => ({
   },
 
   plugins: [
+    new rspack.HtmlRspackPlugin(),
     isDev && new ReactRefreshPlugin(),
     isDev && new rspack.HotModuleReplacementPlugin(),
     process.env['RSDOCTOR'] &&
